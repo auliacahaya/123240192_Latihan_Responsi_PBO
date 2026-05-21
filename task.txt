@@ -1,0 +1,74 @@
+# OOP PRACTICUM TASK #2: Digital Library Management System
+
+Create a Java-based desktop application to manage book records in a digital library. The application must follow the **MVC (Model-View-Controller)** pattern, utilize strict **Object-Oriented Programming (OOP)** concepts, and connect to a MySQL database using **JDBC**.
+
+---
+
+## 1. System Requirements & Features
+
+### Core Capabilities
+The application must implement full **CRUD** operations:
+* **Create (Tambah):** Add a new book record.
+* **Read:** Display all book records inside a table view.
+* **Update:** Modify an existing book record selected from the table.
+* **Delete:** Remove a book record from the system.
+* **Clear:** Reset all input fields in the form.
+
+### Required OOP Concepts
+* **Encapsulation:** Use private attributes with appropriate getters and setters.
+* **Inheritance & Interfaces:** Design the data access layer or core classes using proper abstraction.
+
+---
+
+## 2. Data Structure & Business Rules
+
+### Book Attributes
+Every book record consists of the following attributes:
+1.  **Book Title** (`judul`) - String
+2.  **Author** (`penulis`) - String
+3.  **Publication Year** (`tahun`) - Integer
+4.  **Plot Score** (`alur`) - Double/Float (Range: `0.0 - 5.0`)
+5.  **Writing Style Score** (`gaya bahasa`) - Double/Float (Range: `0.0 - 5.0`)
+6.  **Originality Score** (`orisinalitas`) - Double/Float (Range: `0.0 - 5.0`)
+7.  **Rating** - Double/Float (Automatically calculated)
+
+### Business Logic (Rating Formula)
+The overall rating must not be input manually. It must be automatically calculated based on the average of the three component scores:
+
+$$\text{Rating} = \frac{\text{Plot} + \text{Writing Style} + \text{Originality}}{3}$$
+
+---
+
+## 3. Database Specifications
+
+* **Database Name:** `library_db`
+* **Driver:** JDBC (MySQL Connector)
+* **Constraint:** You **must use** the provided SQL script configuration. Do not modify the database name, table names, or the column structures.
+
+---
+
+## 4. User Interface Layout (GUI Reference)
+
+The user interface should match the provided layout structure (using Java Swing `JFrame` or JavaFX):
+
+### Left Side: Data Table
+A table displaying the columns:
+`Judul` | `Penulis` | `Tahun` | `Alur` | `Bahasa` | `Orisinalitas` | `Rating`
+
+### Right Side: Form Inputs & Action Buttons
+* **Input Fields:**
+    * `Judul Buku` (Text Field)
+    * `Penulis` (Text Field)
+    * `Tahun Terbit` (Text Field)
+    * `Alur Cerita` (Text Field)
+    * `Gaya Bahasa` (Text Field)
+    * `Orisinalitas` (Text Field)
+* **Control Buttons:**
+    * `Tambah` (Insert data)
+    * `Update` (Modify data)
+    * `Delete` (Remove data)
+    * `Clear` (Reset input fields)
+
+### Pop-up Dialog Notifications
+Show an alert dialog to confirm action states:
+* Example: A success message saying `"Data Buku Berhasil Ditambahkan"` when a book is successfully added to the database.
